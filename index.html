@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Esports Manager — Buat Profil Manajer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+    <!-- Top Step Header -->
+    <header class="top-bar">
+      <span class="step-indicator">STEP 1 OF 3 &bull; PROFILE CREATION</span>
+    </header>
+
+    <main class="container">
+      <!-- Brand Badge -->
+      <div class="brand-badge">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2L33 8.5V19.5C33 28.8 26.6 35.8 18 38C9.4 35.8 3 28.8 3 19.5V8.5L18 2Z" stroke="url(#shieldGrad)" stroke-width="2.6" fill="rgba(14, 165, 233, 0.14)"/>
+            <path d="M18 7.5L28 11.8V19.2C28 25.4 23.8 30.3 18 32C12.2 30.3 8 25.4 8 19.2V11.8L18 7.5Z" fill="url(#innerGrad)"/>
+            <path d="M12.5 23.5L22.5 14L19 20.5L23.5 19.5L14.5 26.5L16.5 21.5L12.5 23.5Z" fill="#071120"/>
+            <defs>
+              <linearGradient id="shieldGrad" x1="3" y1="2" x2="33" y2="38" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38BDF8"/>
+                <stop offset="1" stop-color="#2563EB"/>
+              </linearGradient>
+              <linearGradient id="innerGrad" x1="8" y1="7.5" x2="28" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38BDF8"/>
+                <stop offset="1" stop-color="#1D4ED8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ESPORTS MANAGER</h1>
+          <p>SIMULATION &bull; NEW CAREER</p>
+        </div>
+      </div>
+
+      <!-- Main Profile Creation Card -->
+      <section class="profile-card">
+        <div class="card-header">
+          <h2>BUAT PROFIL MANAJER</h2>
+          <p>Lengkapi identitas untuk memulai karir kepelatihan esports</p>
+        </div>
+
+        <form id="careerForm" novalidate>
+          <!-- Nama Manajer -->
+          <div class="form-group">
+            <label for="managerName">NAMA MANAJER</label>
+            <div class="input-wrapper" id="nameWrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="managerName"
+                name="managerName"
+                placeholder="Masukkan Nama Lengkap... (contoh: Rayhan Pratama)"
+                autocomplete="off"
+                maxlength="32"
+                required
+              />
+            </div>
+            <span class="field-error" id="nameError"></span>
+          </div>
+
+          <!-- Negara / Asal -->
+          <div class="form-group">
+            <label for="countryTrigger">NEGARA / ASAL</label>
+            <div class="custom-select" id="countrySelect">
+              <button type="button" class="select-trigger" id="countryTrigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="select-left">
+                  <span class="input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="7"/>
+                      <path d="m20 20-3.5-3.5"/>
+                    </svg>
+                  </span>
+                  <span class="selected-country-name" id="selectedCountryName">Indonesia</span>
+                  <span class="flag-badge" id="selectedCountryFlag"></span>
+                </span>
+                <span class="chevron-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </button>
+
+              <div class="select-dropdown" id="countryDropdown" role="listbox">
+                <div class="dropdown-search">
+                  <input type="text" id="countrySearchInput" placeholder="Cari negara..." autocomplete="off" />
+                </div>
+                <ul class="country-list" id="countryList"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Umur -->
+          <div class="form-group">
+            <label>UMUR</label>
+            <div class="age-stepper">
+              <button type="button" class="stepper-btn" id="decreaseAge" aria-label="Kurangi umur">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+              <div class="age-display">
+                <span id="ageValue">26</span> Tahun
+              </div>
+              <button type="button" class="stepper-btn" id="increaseAge" aria-label="Tambah umur">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pengalaman / Latar Belakang -->
+          <div class="form-group">
+            <label>PENGALAMAN / LATAR BELAKANG</label>
+            <div class="background-grid" id="backgroundGrid">
+              <button type="button" class="bg-option active" data-bg="ex_pro">
+                <div class="bg-option-top">
+                  <span class="bg-title">Mantan Pro Player</span>
+                  <span class="check-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                </div>
+                <span class="bg-stats">+Communication, +Clutch</span>
+              </button>
+
+              <button type="button" class="bg-option" data-bg="tactical_analyst">
+                <div class="bg-option-top">
+                  <span class="bg-title">Analis Taktik</span>
+                  <span class="check-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                </div>
+                <span class="bg-stats">+Game Sense, +Adaptability</span>
+              </button>
+
+              <button type="button" class="bg-option" data-bg="academy_coach">
+                <div class="bg-option-top">
+                  <span class="bg-title">Pelatih Akademi</span>
+                  <span class="check-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                </div>
+                <span class="bg-stats">+Talent Growth, +Morale</span>
+              </button>
+
+              <button type="button" class="bg-option" data-bg="rookie_manager">
+                <div class="bg-option-top">
+                  <span class="bg-title">Manajer Rookie</span>
+                  <span class="check-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                </div>
+                <span class="bg-stats">+Budget Bonus</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Bonus Info Box -->
+          <div class="bonus-banner" id="bonusBanner">
+            <span class="bonus-star" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/>
+              </svg>
+            </span>
+            <p class="bonus-text">
+              <strong>Bonus:</strong> <span id="bonusDetail">+15% Team Chemistry | +10% Mental Resilience</span>
+            </p>
+          </div>
+        </form>
+      </section>
+
+      <!-- Action Buttons -->
+      <div class="actions-area">
+        <button type="submit" form="careerForm" class="btn-primary" id="startCareerBtn">
+          <span>MULAI KARIR / START CAREER</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+
+        <button type="button" class="btn-load" id="loadSaveBtn">
+          Muat Game Tersimpan (Load Save)
+        </button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>v1.0.0 &bull; Esports Manager Simulation &bull; Powered by Web Stack</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
